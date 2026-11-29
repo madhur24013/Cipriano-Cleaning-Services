@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f2eb">
+<meta name="robots" content="noindex,nofollow">
+<title>Cipriano Cleaning Services</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f2eb;color:#1b392e;font:15px/1.6 Arial,sans-serif}.loading{padding:28px;text-align:center}.spinner{width:32px;height:32px;margin:0 auto 14px;border:2px solid #d8d9cf;border-top-color:#1b392e;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<main class="loading" id="status"><div class="spinner" aria-hidden="true"></div><p>Preparing Cipriano Cleaning Services…</p></main>
+<script>
+(async()=>{
+  const parts = await Promise.all(["site-01.b64","site-02.b64","site-03.b64","site-04.b64","site-05.b64"].map(async file=>{
+    const response=await fetch("./"+file,{cache:"no-store"});
+    if(!response.ok) throw new Error("Could not load "+file+" ("+response.status+").");
+    return (await response.text()).trim();
+  }));
+  const raw=atob(parts.join(""));
+  const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));
+  if(bytes[0]!==31||bytes[1]!==139) throw new Error("Website package is invalid.");
+  if(!("DecompressionStream" in window)) throw new Error("Please open this site in a current browser.");
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const html=await new Response(stream).text();
+  document.open();document.write(html);document.close();
+})().catch(error=>{
+  const node=document.getElementById("status");
+  if(node){node.replaceChildren();const title=document.createElement("p");title.textContent="The website couldn't be loaded.";const detail=document.createElement("small");detail.textContent=String(error.message||error);node.append(title,detail);}
+});
+</script>
+</body>
+</html>
