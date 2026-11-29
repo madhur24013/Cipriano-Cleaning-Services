@@ -14,7 +14,7 @@
 <main class="loading" id="status"><div class="spinner" aria-hidden="true"></div><p>Preparing Cipriano Cleaning Services…</p></main>
 <script>
 (async()=>{
-  const parts = await Promise.all(["site-01.b64","site-02.b64","site-03.b64","site-04.b64","site-05.b64"].map(async file=>{
+  const parts = await Promise.all(["site-01.b64","site-02.b64","site-03.b64","site-04.b64","site-04b.b64","site-05.b64"].map(async file=>{
     const response=await fetch("./"+file,{cache:"no-store"});
     if(!response.ok) throw new Error("Could not load "+file+" ("+response.status+").");
     return (await response.text()).trim();
